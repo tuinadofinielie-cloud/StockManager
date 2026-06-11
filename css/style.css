@@ -1,0 +1,292 @@
+/* --- Reset & Global --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Police principale edgy/cyber sans-serif */
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+body {
+    background-color: #050505; /* Fond presque noir pour le contraste cyber */
+    color: #EEE; /* Texte blanc cassé */
+}
+
+/* --- Typographie Monospace pour les prix et le logo --- */
+.mono {
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+/* --- Navigation --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: #000;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    /* Enlever les ombres, ajouter une bordure fine métallique */
+    box-shadow: none;
+    border-bottom: 2px solid #444; 
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    /* Police gothique déstructurée pour le logo */
+    font-family: 'UnifrakturMaguntia', serif;
+    color: #FFF;
+    text-transform: uppercase;
+}
+
+nav a {
+    text-decoration: none;
+    color: #AAA; /* Texte de nav gris */
+    margin: 0 15px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #FFF;
+}
+
+/* --- Grille Pinterest (Masonry/Grid) --- */
+.product-grid {
+    display: grid;
+    /* Plus de colonnes pour un look plus dense */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px; /* Plus d'espace entre les cartes */
+    padding: 30px 5%;
+}
+
+/* --- Cartes Produits --- */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    background-color: #121212; /* Fond de carte sombre */
+    border: 1px solid #333; /* Bordure fine pour séparer du fond */
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Enlever les bords arrondis excessifs, garder 4px pour un look brutalist mais pas trop sec */
+.product-card, .img-container {
+    border-radius: 4px;
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Glissement léger au survol */
+    border-color: #777; /* Accentuation de la bordure */
+}
+
+.img-container {
+    position: relative;
+    overflow: hidden;
+    /* Enlever l'aspect-ratio fixe pour laisser l'image déterminer la hauteur, look Masonry */
+    /* aspect-ratio: 3/4; */ 
+    background-color: #111;
+}
+
+/* Style de grille pour les bonnets, avec aspect ratio fixe pour compenser */
+.beanie-grid .img-container {
+    aspect-ratio: 1/1; 
+}
+
+.img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Enlever le zoom excessive au survol */
+    /* transition: transform 0.6s ease; */
+}
+
+/* --- Bouton d'ajout au panier --- */
+.add-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #FFF; /* Bouton blanc sur fond noir */
+    border: none;
+    border-radius: 0; /* Bouton carré pour le look edgy */
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    color: #000;
+    cursor: pointer;
+    /* Visible par défaut, enlever l'opacité 0 */
+    box-shadow: 0 4px 10px rgba(255,255,255,0.1);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.add-btn:hover {
+    background: #000;
+    color: #FFF;
+    border: 2px solid #FFF;
+}
+
+/* --- Infos Produit --- */
+.product-info {
+    padding: 10px;
+    display: flex;
+    flex-direction: column; /* Nom au-dessus du prix */
+    align-items: flex-start;
+}
+
+.product-info h3 {
+    font-size: 0.85rem;
+    font-weight: 300; /* Texte fin pour un look cyber */
+    color: #CCC;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #FFF;
+    margin-top: 5px;
+    /* Police monospace pour le prix */
+    font-family: 'IBM Plex Mono', monospace;
+}
+/* --- Sidebar du Panier --- */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px; /* Caché par défaut */
+    width: 320px;
+    height: 100vh;
+    background: #0a0a0a;
+    border-left: 2px solid #333;
+    z-index: 1000;
+    transition: right 0.3s ease-in-out;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.open {
+    right: 0; /* S'ouvre au clic */
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.cart-header h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    color: #FFF;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+#cart-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.empty-msg {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: #666;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* --- Un item dans le panier --- */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #111;
+    border: 1px solid #222;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.cart-item img {
+    width: 50px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-details h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #DDD;
+}
+
+.item-price {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: #AAA;
+    margin-top: 4px;
+}
+
+.delete-item {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.delete-item:hover {
+    color: #FF3333;
+}
+
+/* --- Footer du panier --- */
+.cart-footer {
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    margin-top: auto;
+}
+
+.total-container {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    background: #FFF;
+    color: #000;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.checkout-btn:hover {
+    background: #000;
+    color: #FFF;
+    border: 1px solid #FFF;
+}
