@@ -290,3 +290,104 @@ nav a:hover {
     color: #FFF;
     border: 1px solid #FFF;
 }
+.admin-form-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #0a0a0a;
+    border: 1px solid #222;
+}
+
+.admin-form-container h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+#add-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#add-product-form input {
+    background: #111;
+    border: 1px solid #333;
+    padding: 10px;
+    color: #fff;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+#add-product-form input:focus {
+    border-color: #666;
+}
+
+#add-product-form button {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#add-product-form button:hover {
+    background: #ccc;
+}
+#add-product-form input[type="file"] {
+    padding: 8px;
+    background: #111;
+    color: #888;
+    cursor: pointer;
+}
+/* --- Panneau des Stocks --- */
+.stock-panel { 
+    left: -350px; 
+    right: auto; 
+    border-right: 2px solid #333; 
+    border-left: none; 
+}
+.stock-panel.open { left: 0; }
+.stock-content { padding: 10px 0; }
+.stock-row { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 12px; 
+    border-bottom: 1px solid #222;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    color: #fff;
+}
+.stock-total { 
+    font-weight: 600; 
+    color: #aaa; 
+    margin-bottom: 20px; 
+    border-bottom: 2px solid #555; 
+}
+.stock-empty { color: #ff3333; }
+.search-container {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background: #0a0a0a;
+    border-bottom: 1px solid #222;
+}
+.search-container input, .search-container select {
+    background: #111;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px 15px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    outline: none;
+}
+.search-container input { flex: 1; }
+.search-container input:focus, .search-container select:focus {
+    border-color: #555;
+}

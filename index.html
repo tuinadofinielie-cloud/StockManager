@@ -10,14 +10,31 @@
 <body>
     <header class="navbar">
         <div class="logo">CYBER.FITS</div>
-        <nav>
-            <a href="#">DROPS</a>
-            <a href="#">FITS</a>
-            <a href="#">ACCESSORIES</a>
-        </nav>
+<nav>
+    <a href="#">DROPS</a>
+    <a href="#">FITS</a>
+    <a href="#">ACCESSORIES</a>
+    <a href="#" id="nav-stocks">STOCKS</a>
+</nav>
         <div class="cart">🛒 (0)</div>
     </header>
+    
+    <section class="search-container">
+    <input type="text" id="search-input" placeholder="RECHERCHER_UN_PRODUIT...">
+    
+    <select id="filter-category">
+        <option value="all">TOUTES_LES_CATEGORIES_</option>
+        <option value="Streetwear">STREETWEAR</option>
+        <option value="Goth">GOTH</option>
+        <option value="Techwear">TECHWEAR</option>
+    </select>
 
+    <select id="sort-price">
+        <option value="default">TRIER_PAR_</option>
+        <option value="asc">PRIX : CROISSANT</option>
+        <option value="desc">PRIX : DÉCROISSANT</option>
+    </select>
+</section>
     <main>
         <section class="product-grid" id="catalog">
             <!-- 40 product cards -->
@@ -478,6 +495,23 @@
             <button class="checkout-btn">COMMANDER_</button>
         </div>
     </div>
+    <section class="admin-form-container">
+    <h2>AJOUTER UN PRODUIT_</h2>
+    <form id="add-product-form">
+        <input type="text" id="prod-title" placeholder="Nom du produit (ex: Beanie Tech)" required>
+        <input type="number" id="prod-price" placeholder="Prix en €" required min="1">
+        <input type="file" id="prod-img" accept="image/*" required>
+        <button type="submit">AJOUTER AU CATALOGUE_</button>
+    </form>
+</section>
+<!-- Panneau des Stocks -->
+<div id="stock-sidebar" class="cart-sidebar stock-panel">
+    <div class="cart-header">
+        <h2>STOCKS_</h2>
+        <button class="close-stock">✕</button>
+    </div>
+    <div id="stock-items" class="stock-content"></div>
+</div>
 
     <script src="js/cart.js" defer></script>
 </body>
